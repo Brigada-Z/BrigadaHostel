@@ -7,13 +7,10 @@
   <!-- Sidebar Lateral -->
   <aside [class.open]="dashboardService.isSidebarOpen()">
     <div class="sidebar-brand">
-      <div class="flex-align-center gap-16">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
+      <div class="flex-align-center gap-16 dashboard-brand-lockup">
+        <span class="dashboard-brand-mark" aria-hidden="true">B<span>.</span></span>
         <div>
-          <h2 class="sidebar-title m-0">Panel dashboard</h2>
+          <h2 class="sidebar-title m-0">BrigadaHostel</h2>
           <p class="sidebar-subtitle m-0">
             {{ dashboardService.currentRole() === 'admin' ? 'Modo Admin' : 'Modo Usuario' }}
           </p>
@@ -134,7 +131,7 @@
     </button>
 
     <div class="header-title flex-column">
-      <h1 class="m-0">Panel dashboard</h1>
+      <h1 class="m-0">Panel de gestión</h1>
       <p class="header-subtitle m-0">
         {{ dashboardService.currentRole() === 'admin' ? 'Modo Admin' : 'Modo Usuario' }}
       </p>
