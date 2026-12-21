@@ -3,16 +3,17 @@
   estáticos (routerLink="...", formControlName="..."): así Angular no deja atributos no estándar
   en el HTML final y la página valida sin errores en W3C.
 -->
-<div class="public-page d-flex flex-column min-vh-100">
-  <header class="encabezado text-white text-center py-4">
-    <div class="container">
-      <h1 class="mb-2">Quiénes Somos</h1>
-      <p class="mb-3">Equipo de desarrollo del proyecto Brigada Hostel</p>
-
-      <nav class="navbar navbar-expand-md navbar-dark p-0" aria-label="Navegación principal">
-        <div class="container-fluid justify-content-center position-relative">
+<div class="public-page public-about d-flex flex-column min-vh-100">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-lockup" [routerLink]="['/home']" aria-label="BrigadaHostel, inicio">
+        <span class="brand-mark" aria-hidden="true">B<span>.</span></span>
+        <span class="brand-name">Brigada<span>Hostel</span></span>
+      </a>
+      <nav class="navbar navbar-expand-md p-0" aria-label="Navegación principal">
+        <div class="site-nav-wrap">
           <button
-            class="navbar-toggler"
+            class="navbar-toggler site-menu-toggle"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#menuPrincipalQuienes"
@@ -20,11 +21,11 @@
             aria-expanded="false"
             aria-label="Abrir menú"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="menu-lines" aria-hidden="true"></span>
           </button>
 
-          <div class="collapse navbar-collapse justify-content-center" id="menuPrincipalQuienes">
-            <ul class="navbar-nav align-items-center">
+          <div class="collapse navbar-collapse" id="menuPrincipalQuienes">
+            <ul class="navbar-nav align-items-center site-nav">
               <li class="nav-item">
                 <a class="nav-link" [routerLink]="['/home']">Inicio</a>
               </li>
@@ -32,12 +33,7 @@
                 <a class="nav-link active" aria-current="page" [routerLink]="['/quienes-somos']">Quiénes Somos</a>
               </li>
               <li class="nav-item">
-                <a
-                  class="nav-link nav-dashboard"
-                  [routerLink]="['/auth/login']"
-                  title="Panel de Gestión"
-                  aria-label="Panel de Gestión"
-                >
+                <a class="nav-link nav-dashboard" [routerLink]="['/auth/login']" title="Panel de Gestión" aria-label="Ingresar al panel de gestión">
                   <svg
                     width="24"
                     height="24"
@@ -54,6 +50,7 @@
                     <line x1="3" y1="9" x2="21" y2="9"></line>
                     <line x1="9" y1="21" x2="9" y2="9"></line>
                   </svg>
+                  <span>Panel de gestión</span>
                 </a>
               </li>
             </ul>
@@ -63,30 +60,35 @@
     </div>
   </header>
 
-  <main class="container my-4 flex-grow-1">
-    <section class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h2 class="card-title h4">Propósito del proyecto</h2>
-        <p>
-          El propósito del sistema es brindar una solución sencilla para hoteles pequeños
-          y medianos que todavía administran sus reservas y servicios de forma manual.
-        </p>
-        <p class="mb-0">
-          Con esta propuesta se busca mejorar la organización, reducir errores y facilitar
-          la consulta de información importante para la gestión diaria del hotel.
-        </p>
+  <main class="public-main about-main flex-grow-1">
+    <section class="about-hero">
+      <div class="about-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> El equipo detrás de cada estadía</p>
+        <h1>Creemos en una hospitalidad que se siente <em>en cada detalle.</em></h1>
+        <p>BrigadaHostel nace para hacer más simple la gestión diaria y dejar más espacio para lo que importa: recibir bien.</p>
+      </div>
+      <div class="about-hero-seal" aria-hidden="true"><span>BH</span><i></i><small>CORDOBA<br>ARGENTINA</small></div>
+      <span class="about-hero-index">NUESTRO PROPÓSITO · 01</span>
+    </section>
+
+    <section class="about-purpose content-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Nuestra mirada</p><h2>La tecnología al servicio de una mejor estadía.</h2></div>
+        <p>Diseñamos una herramienta clara para que cada reserva, habitación y servicio encuentre su lugar.</p>
+      </div>
+      <div class="purpose-notes">
+        <article><span class="purpose-number">01</span><h3>Más claridad</h3><p>La información importante, ordenada y fácil de consultar por todo el equipo.</p></article>
+        <article><span class="purpose-number">02</span><h3>Menos fricción</h3><p>Un flujo simple para gestionar consultas, disponibilidad y servicios adicionales.</p></article>
+        <article><span class="purpose-number">03</span><h3>Mejor atención</h3><p>Más tiempo para acompañar a cada huésped con una experiencia cercana.</p></article>
       </div>
     </section>
 
-<section class="card mb-4 shadow-sm">
-  <div class="card-body">
-    <h2 class="card-title h4">Integrantes del equipo</h2>
-
-    <p>
-      Nuestro equipo está comprometido con brindar una mejor experiencia en la gestión hotelera,
-      ofreciendo una propuesta moderna y organizada para facilitar la administración de reservas,
-      habitaciones y servicios adicionales.
-    </p>
+<section class="content-section team-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">Personas, ideas y oficio</p><h2>El equipo</h2></div>
+    <p>Un equipo comprometido con construir una experiencia de gestión más moderna y humana.</p>
+  </div>
+  <div class="section-content">
 
     @if (integrantes$ | async; as integrantes) {
       @if (integrantes.length > 0) {
@@ -94,7 +96,8 @@
           @for (integrante of integrantes; track integrante.id) {
             <div class="col-12 col-md-6 col-lg-4">
               <div class="integrante-card">
-                <strong>{{ integrante.nombre }}, {{ integrante.apellido }}</strong>
+                <span class="member-initials" aria-hidden="true">{{ integrante.nombre.charAt(0) }}{{ integrante.apellido.charAt(0) }}</span>
+                <strong>{{ integrante.nombre }} {{ integrante.apellido }}</strong>
                 @if (integrante.github) {
                   <a [href]="integrante.github" target="_blank" rel="noopener noreferrer">{{ integrante.github }}</a>
                 }
@@ -115,9 +118,12 @@
   </div>
 </section>
 
-    <section class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h2 class="card-title h4">Contacto</h2>
+    <section class="content-section contact-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Hablemos</p><h2>¿Tenés un proyecto en mente?</h2></div>
+        <p>Escribinos y el equipo se va a poner en contacto por correo electrónico.</p>
+      </div>
+      <div class="section-content">
         <p>
           ¿Tenés dudas sobre el sistema o querés implementarlo en tu hotel? Escribinos y el
           equipo te va a responder por correo electrónico.
@@ -249,7 +255,9 @@
     </section>
   </main>
 
-  <footer class="pie text-white text-center py-3 mt-auto">
-    <p class="mb-0">Proyecto académico - Módulo Full Stack I - 2026</p>
+  <footer class="site-footer">
+    <a class="brand-lockup footer-brand" [routerLink]="['/home']" aria-label="BrigadaHostel, inicio"><span class="brand-mark" aria-hidden="true">B<span>.</span></span><span class="brand-name">Brigada<span>Hostel</span></span></a>
+    <span>Hospitalidad, mejor organizada.</span>
+    <span class="footer-credit">Córdoba · Argentina</span>
   </footer>
 </div>

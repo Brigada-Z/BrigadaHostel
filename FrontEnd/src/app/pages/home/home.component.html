@@ -3,16 +3,17 @@
   estáticos (routerLink="...", formControlName="..."): así Angular no deja atributos no estándar
   en el HTML final y la página valida sin errores en W3C.
 -->
-<div class="public-page d-flex flex-column min-vh-100">
-  <header class="encabezado text-white text-center py-4">
-    <div class="container">
-      <h1 class="mb-2">Brigada Hostel</h1>
-      <p class="mb-3">Sistema de gestión para hoteles pequeños y medianos</p>
-
-      <nav class="navbar navbar-expand-md navbar-dark p-0" aria-label="Navegación principal">
-        <div class="container-fluid justify-content-center position-relative">
+<div class="public-page public-home d-flex flex-column min-vh-100">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-lockup" [routerLink]="['/home']" aria-label="BrigadaHostel, inicio">
+        <span class="brand-mark" aria-hidden="true">B<span>.</span></span>
+        <span class="brand-name">Brigada<span>Hostel</span></span>
+      </a>
+      <nav class="navbar navbar-expand-md p-0" aria-label="Navegación principal">
+        <div class="site-nav-wrap">
           <button
-            class="navbar-toggler"
+            class="navbar-toggler site-menu-toggle"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#menuPrincipalHome"
@@ -20,11 +21,11 @@
             aria-expanded="false"
             aria-label="Abrir menú"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="menu-lines" aria-hidden="true"></span>
           </button>
 
-          <div class="collapse navbar-collapse justify-content-center" id="menuPrincipalHome">
-            <ul class="navbar-nav align-items-center">
+          <div class="collapse navbar-collapse" id="menuPrincipalHome">
+            <ul class="navbar-nav align-items-center site-nav">
               <li class="nav-item">
                 <a class="nav-link active" aria-current="page" [routerLink]="['/home']">Inicio</a>
               </li>
@@ -36,7 +37,7 @@
                   class="nav-link nav-dashboard"
                   [routerLink]="['/auth/login']"
                   title="Panel de Gestión"
-                  aria-label="Panel de Gestión"
+                  aria-label="Ingresar al panel de gestión"
                 >
                   <svg
                     width="24"
@@ -54,6 +55,7 @@
                     <line x1="3" y1="9" x2="21" y2="9"></line>
                     <line x1="9" y1="21" x2="9" y2="9"></line>
                   </svg>
+                  <span>Panel de gestión</span>
                 </a>
               </li>
             </ul>
@@ -63,41 +65,49 @@
     </div>
   </header>
 
-  <main class="container my-4 flex-grow-1">
-    <section class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h2 class="card-title h4">Bienvenido al sistema</h2>
-        <p>
-          Este proyecto propone una herramienta simple para ayudar en la gestión de hoteles
-          pequeños y medianos de la Ciudad de Córdoba.
+  <main class="public-main flex-grow-1">
+    <section class="home-hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Hospitalidad, mejor organizada</p>
+        <h1>Una estadía memorable empieza <em>con cada detalle.</em></h1>
+        <p class="hero-description">
+          Reservas, habitaciones y servicios en un solo lugar. Una experiencia clara para tus huéspedes y una gestión más simple para tu equipo.
         </p>
-        <p class="mb-0">
-          La idea principal es centralizar la información de reservas, habitaciones y servicios
-          adicionales, evitando la dificultad de trabajar todo de forma manual.
-        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" [routerLink]="['/auth/login']">
+            Explorar el panel
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5"/></svg>
+          </a>
+          <a class="button button-quiet" href="#habitaciones">Descubrir habitaciones</a>
+        </div>
+        <div class="hero-note"><span class="note-rule"></span><span>Hecho para una hospitalidad más humana</span></div>
       </div>
+      <div class="hero-art" role="img" aria-label="Ilustración abstracta de una ventana abierta a las sierras de Córdoba">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-window">
+          <div class="window-sky"><span class="sun-disc"></span><span class="sky-cloud cloud-one"></span><span class="sky-cloud cloud-two"></span></div>
+          <div class="window-hills hill-back"></div><div class="window-hills hill-front"></div>
+          <div class="window-frame frame-vertical"></div><div class="window-frame frame-horizontal"></div>
+        </div>
+        <div class="art-caption"><span class="caption-index">01 / 03</span><span>Un lugar para volver</span></div>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span>
+      </div>
+      <div class="hero-footnote"><span>BRIGADA HOSTEL</span><span>CÓRDOBA · ARGENTINA</span></div>
     </section>
 
-    <section class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h2 class="card-title h4">Propuesta de valor</h2>
-        <p>
-          El sistema busca que la administración diaria del hotel sea más ordenada,
-          rápida y fácil de consultar.
-        </p>
-
-        <ul class="list-group list-group-flush">
-          <li class="list-group-item">Gestión de reservas.</li>
-          <li class="list-group-item">Consulta de habitaciones disponibles.</li>
-          <li class="list-group-item">Registro de servicios adicionales.</li>
-          <li class="list-group-item">Acceso según rol: Admin o Usuario.</li>
-        </ul>
-      </div>
+    <section class="intro-strip" aria-label="Nuestra propuesta">
+      <p class="eyebrow">La experiencia completa</p>
+      <p>Todo lo esencial para recibir mejor: <strong>simple, conectado y pensado para cada estadía.</strong></p>
+      <a [routerLink]="['/quienes-somos']">Conocé el proyecto <span aria-hidden="true">↗</span></a>
     </section>
 
-    <section class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h2 class="card-title h4">Habitaciones disponibles</h2>
+    <section id="habitaciones" class="content-section rooms-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Encontrá tu espacio</p><h2>Habitaciones disponibles</h2></div>
+        <p>Opciones para descansar a tu manera, con disponibilidad actualizada.</p>
+      </div>
+      <div class="section-content">
         <p>Catálogo obtenido en tiempo real desde la API REST de BrigadaHostel.</p>
 
         @if (cargandoHabitaciones) {
@@ -115,6 +125,7 @@
             @for (habitacion of habitaciones; track habitacion.id) {
               <div class="col-12 col-md-6">
                 <article class="habitacion-card">
+                  <span class="room-kicker">BRIGADA HOSTEL · CÓRDOBA</span>
                   <h3 class="h5 mb-2">{{ habitacion.tipo }}</h3>
                   @if (habitacion.descripcion) {
                     <p>{{ habitacion.descripcion }}</p>
@@ -138,9 +149,12 @@
       </div>
     </section>
 
-    <section class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h2 class="card-title h4">Consultar disponibilidad</h2>
+    <section class="content-section booking-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Tu próxima estadía</p><h2>Consultá disponibilidad</h2></div>
+        <p>Contanos cuándo querés venir. El equipo recibirá tu solicitud para continuar con la reserva.</p>
+      </div>
+      <div class="section-content">
         <p>
           Completá el formulario para registrar una consulta de reserva. La solicitud quedará
           guardada como pendiente en el sistema.
@@ -438,7 +452,9 @@
     </section>
   </main>
 
-  <footer class="pie text-white text-center py-3 mt-auto">
-    <p class="mb-0">Proyecto académico - Módulo Full Stack I - 2026</p>
+  <footer class="site-footer">
+    <a class="brand-lockup footer-brand" [routerLink]="['/home']" aria-label="BrigadaHostel, inicio"><span class="brand-mark" aria-hidden="true">B<span>.</span></span><span class="brand-name">Brigada<span>Hostel</span></span></a>
+    <span>Hospitalidad, mejor organizada.</span>
+    <span class="footer-credit">Córdoba · Argentina</span>
   </footer>
 </div>

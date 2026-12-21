@@ -15,12 +15,12 @@ export const routes: Routes = [
   // ==========================================
   {
     path: 'home',
-    title: 'Brigada Hostel - Inicio',
+    title: 'BrigadaHostel',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent)
   },
   {
     path: 'quienes-somos',
-    title: 'Brigada Hostel - Quiénes Somos',
+    title: 'BrigadaHostel',
     loadComponent: () => import('./pages/quienes-somos/quienes-somos.component').then(m => m.QuienesSomosComponent)
   },
 
@@ -37,17 +37,17 @@ export const routes: Routes = [
       },
       {
         path: 'login',
-        title: 'Brigada Hostel - Iniciar Sesión',
+        title: 'BrigadaHostel',
         loadComponent: () => import('./pages/dashboard/dashboard-auth/login/login.component').then(m => m.LoginComponent)
       },
       {
         path: 'signup',
-        title: 'Brigada Hostel - Registro de Usuario',
+        title: 'BrigadaHostel',
         loadComponent: () => import('./pages/dashboard/dashboard-auth/signup/signup.component').then(m => m.SignupComponent)
       },
       {
         path: 'forgot-password',
-        title: 'Brigada Hostel - Recuperar Contraseña',
+        title: 'BrigadaHostel',
         loadComponent: () => import('./pages/dashboard/dashboard-auth/forgot-password/forgot-password.component').then(m => m.ForgotPasswordComponent)
       }
     ]
@@ -75,7 +75,7 @@ export const routes: Routes = [
   // ==========================================
   {
     path: 'dashboard',
-    title: 'Brigada Hostel - Dashboard',
+    title: 'BrigadaHostel',
     loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent),
     children: [
       {
@@ -94,17 +94,17 @@ export const routes: Routes = [
           },
           {
             path: 'resumen',
-            title: 'Dashboard Admin - Resumen',
+            title: 'BrigadaHostel',
             loadComponent: () => import('./pages/dashboard/dashboard-admin/resumen-admin/resumen-admin.component').then(m => m.ResumenAdminComponent)
           },
           {
             path: 'reservas',
-            title: 'Dashboard Admin - Reservas',
+            title: 'BrigadaHostel',
             loadComponent: () => import('./pages/dashboard/dashboard-admin/reservas-admin/reservas-admin.component').then(m => m.ReservasAdminComponent)
           },
           {
             path: 'configuracion',
-            title: 'Dashboard Admin - Configuración',
+            title: 'BrigadaHostel',
             loadComponent: () => import('./pages/dashboard/dashboard-admin/configuracion-admin/configuracion-admin.component').then(m => m.ConfiguracionAdminComponent)
           }
         ]
@@ -120,12 +120,12 @@ export const routes: Routes = [
           },
           {
             path: 'resumen',
-            title: 'Dashboard Usuario - Mi Resumen',
+            title: 'BrigadaHostel',
             loadComponent: () => import('./pages/dashboard/dashboard-usuario/resumen-usuario/resumen-usuario.component').then(m => m.ResumenUsuarioComponent)
           },
           {
             path: 'reservas',
-            title: 'Dashboard Usuario - Reservas',
+            title: 'BrigadaHostel',
             loadComponent: () => import('./pages/dashboard/dashboard-usuario/reservas-usuario/reservas-usuario.component').then(m => m.ReservasUsuarioComponent)
           }
         ]
@@ -138,12 +138,12 @@ export const routes: Routes = [
   // ==========================================
   {
     path: '404',
-    title: 'Brigada Hostel - 404 No Encontrado',
+    title: 'BrigadaHostel',
     loadComponent: () => import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent)
   },
   {
     path: '**',
-    title: 'Brigada Hostel - 404 No Encontrado',
+    title: 'BrigadaHostel',
     loadComponent: () => import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent)
   }
 ];
