@@ -10,6 +10,7 @@ from django.utils.dateparse import parse_date
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from .authentication import register_account, verify_account, google_account
 
 from .serializers import (
     UsuarioSerializer,
@@ -357,11 +358,35 @@ class UsuarioListCreateAPIView(APIView):
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     def post(self, request):
-        serializer = UsuarioSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            result = register_account(request.data)
+            return Response(result, status=status.HTTP_201_CREATED)
+        except ValueError as error:
+            return Response({'error': str(error)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class UsuarioRegistroAPIView(APIView):
+    def post(self, request):
+        try:
+            return Response(register_account(request.data), status=status.HTTP_201_CREATED)
+        except ValueError as error:
+            return Response({'error': str(error)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class UsuarioVerificacionAPIView(APIView):
+    def post(self, request):
+        try:
+            return Response(verify_account(request.data.get('email'), request.data.get('code')))
+        except ValueError as error:
+            return Response({'error': str(error)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class UsuarioGoogleAPIView(APIView):
+    def post(self, request):
+        try:
+            return Response({'usuario': google_account(request.data.get('credential'))})
+        except ValueError as error:
+            return Response({'error': str(error)}, status=status.HTTP_401_UNAUTHORIZED)
 
 
 class UsuarioDetailAPIView(APIView):

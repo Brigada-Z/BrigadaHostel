@@ -1,9 +1,21 @@
-import { Component, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, inject, ChangeDetectorRef, AfterViewInit } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { firstValueFrom } from 'rxjs';
 import { DashboardService, UserRole } from '../../../../services/dashboard.service';
 import { noWhitespaceValidator } from '../../../../validators/custom-validators';
+import { environment } from '../../../../../environments/environment';
+
+declare global {
+  interface Window {
+    google?: { accounts: { id: {
+      initialize: (options: { client_id: string; callback: (response: { credential: string }) => void }) => void;
+      renderButton: (element: HTMLElement, options: Record<string, string>) => void;
+    } } };
+  }
+}
 
 @Component({
   selector: 'app-login',
@@ -12,11 +24,12 @@ import { noWhitespaceValidator } from '../../../../validators/custom-validators'
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
-export class LoginComponent {
+export class LoginComponent implements AfterViewInit {
   private fb = inject(FormBuilder);
   private router = inject(Router);
   private dashboardService = inject(DashboardService);
   private cdr = inject(ChangeDetectorRef);
+  private http = inject(HttpClient);
 
   selectedRole: UserRole = 'admin';
   isSubmitted = false;
@@ -24,8 +37,8 @@ export class LoginComponent {
   isLoading = false;
 
   loginForm: FormGroup = this.fb.group({
-    username: ['admin', [Validators.required, Validators.minLength(3), noWhitespaceValidator()]],
-    password: ['admin123', [Validators.required, Validators.minLength(4)]],
+    username: ['', [Validators.required, Validators.minLength(3), noWhitespaceValidator()]],
+    password: ['', [Validators.required, Validators.minLength(10)]],
     rememberMe: [false]
   });
 
@@ -36,20 +49,40 @@ export class LoginComponent {
 
   selectRole(role: UserRole): void {
     this.selectedRole = role;
-    if (role === 'admin') {
-      this.loginForm.patchValue({
-        username: 'admin',
-        password: 'admin123'
-      });
-    } else {
-      this.loginForm.patchValue({
-        username: 'huesped@brigada.com',
-        password: 'user123'
-      });
+    this.loginForm.patchValue({ username: '', password: '' });
+  }
+
+  ngAfterViewInit(): void {
+    const renderGoogleButton = () => {
+      const google = window.google?.accounts.id;
+      const host = document.getElementById('google-signin-button');
+      if (!google || !host || !environment.googleClientId) return false;
+      google.initialize({ client_id: environment.googleClientId, callback: ({ credential }) => void this.loginWithGoogle(credential) });
+      google.renderButton(host, { theme: 'outline', size: 'large', text: 'continue_with', width: '320' });
+      return true;
+    };
+    if (renderGoogleButton()) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      if (renderGoogleButton() || tries >= 30) clearInterval(timer);
+    }, 200);
+  }
+
+  private async loginWithGoogle(credential: string): Promise<void> {
+    this.loginError = null;
+    try {
+      const result: any = await firstValueFrom(this.http.post(`${environment.apiUrl}/auth/google/`, { credential }));
+      const role: UserRole = result.usuario.rol === 'admin' ? 'admin' : 'usuario';
+      this.dashboardService.setRole(role);
+      this.router.navigate([role === 'admin' ? '/dashboard/admin/resumen' : '/dashboard/usuario/resumen']);
+    } catch (error: any) {
+      this.loginError = error?.error?.error || error?.error?.message || 'No se pudo iniciar sesión con Google.';
+      this.cdr.markForCheck();
     }
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     this.isSubmitted = true;
     this.loginError = null;
 
@@ -59,17 +92,19 @@ export class LoginComponent {
     }
 
     this.isLoading = true;
-
-    // Simulación de autenticación reactiva
-    setTimeout(() => {
-      this.dashboardService.setRole(this.selectedRole);
+    try {
+      const credentials = this.loginForm.getRawValue();
+      const result: any = await firstValueFrom(this.http.post(`${environment.apiUrl}/auth/login/`, {
+        email: credentials.username.trim().toLowerCase(), password: credentials.password,
+      }));
+      const role: UserRole = result.usuario.rol === 'admin' ? 'admin' : 'usuario';
+      this.dashboardService.setRole(role);
+      this.router.navigate([role === 'admin' ? '/dashboard/admin/resumen' : '/dashboard/usuario/resumen']);
+    } catch (error: any) {
+      this.loginError = error?.error?.error || 'No se pudo iniciar sesión. Revisa el correo y la contraseña.';
+    } finally {
       this.isLoading = false;
       this.cdr.markForCheck();
-      if (this.selectedRole === 'admin') {
-        this.router.navigate(['/dashboard/admin/resumen']);
-      } else {
-        this.router.navigate(['/dashboard/usuario/resumen']);
-      }
-    }, 400);
+    }
   }
 }

@@ -143,6 +143,18 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Gmail SMTP para códigos de verificación. La contraseña de aplicación se configura
+# únicamente en el entorno del backend y nunca se incluye en el repositorio.
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = os.getenv('SMTP_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.getenv('SMTP_PORT', '465'))
+EMAIL_USE_SSL = EMAIL_PORT == 465
+EMAIL_USE_TLS = EMAIL_PORT == 587
+EMAIL_HOST_USER = os.getenv('SMTP_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('SMTP_APP_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.getenv('MAIL_FROM', EMAIL_HOST_USER)
+GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID', '')
+
 
 # ==============================================================================
 # CONFIGURACIÓN DE DJANGO REST FRAMEWORK (DRF)

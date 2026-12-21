@@ -8,6 +8,7 @@ Capa de Servicios de Negocio (Business Logic Services) - Principios SOLID:
 from datetime import date
 from typing import Tuple, Dict, Any, Optional, List
 from django.utils import timezone
+from django.contrib.auth.hashers import check_password, make_password
 from django.db.models import Sum
 from .models import (
     Usuario,
@@ -238,7 +239,14 @@ class AuthService:
         if usuario.estado_cuenta == 'Bloqueada':
             return 403, {'error': 'Esta cuenta se encuentra bloqueada por motivos de seguridad.'}
 
-        if usuario.password != password:
+        password_ok = check_password(password, usuario.password)
+        if not password_ok and usuario.password == password:
+            # Migra cuentas locales antiguas en el primer acceso correcto.
+            usuario.password = make_password(password)
+            usuario.save(update_fields=['password'])
+            password_ok = True
+
+        if not password_ok:
             usuario.intentos_fallidos += 1
             if usuario.intentos_fallidos >= cls.MAX_INTENTOS_FALLIDOS:
                 usuario.estado_cuenta = 'Bloqueada'
@@ -250,6 +258,9 @@ class AuthService:
                 'error': 'Contraseña incorrecta.',
                 'intentosRestantes': intentos_restantes
             }
+
+        if not usuario.email_verificado:
+            return 403, {'error': 'Confirma tu correo antes de iniciar sesión.'}
 
         # Restablecer intentos en caso de login exitoso
         if usuario.intentos_fallidos > 0:

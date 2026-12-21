@@ -9,6 +9,9 @@ from .views import (
     UsuarioListCreateAPIView,
     UsuarioDetailAPIView,
     UsuarioLoginAPIView,
+    UsuarioRegistroAPIView,
+    UsuarioVerificacionAPIView,
+    UsuarioGoogleAPIView,
     ServicioListCreateAPIView,
     IntegranteListCreateAPIView,
     MensajeContactoListCreateAPIView,
@@ -41,6 +44,9 @@ urlpatterns = [
     path('usuarios/<int:pk>', UsuarioDetailAPIView.as_view(), name='usuario-detail-alt'),
     path('auth/login/', UsuarioLoginAPIView.as_view(), name='auth-login'),
     path('auth/login', UsuarioLoginAPIView.as_view(), name='auth-login-alt'),
+    path('auth/register/', UsuarioRegistroAPIView.as_view(), name='auth-register'),
+    path('auth/verify-email/', UsuarioVerificacionAPIView.as_view(), name='auth-verify-email'),
+    path('auth/google/', UsuarioGoogleAPIView.as_view(), name='auth-google'),
 
     # Endpoints de Servicios
     path('servicios/', ServicioListCreateAPIView.as_view(), name='servicios-list-create'),
