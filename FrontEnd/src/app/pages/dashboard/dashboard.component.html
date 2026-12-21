@@ -1,7 +1,7 @@
 <div class="dashboard-layout">
   <!-- Mobile Overlay -->
   @if (dashboardService.isSidebarOpen()) {
-    <div class="position-fixed inset-0 bg-dark opacity-50 z-3" (click)="dashboardService.closeSidebar()"></div>
+    <div class="dashboard-overlay" (click)="dashboardService.closeSidebar()"></div>
   }
 
   <!-- Sidebar Lateral -->
@@ -17,7 +17,7 @@
         </div>
       </div>
       <!-- Mobile Role Switcher -->
-      <div class="role-switcher-sidebar d-md-none mt-32 mb-16">
+      <div class="role-switcher-sidebar d-lg-none mt-32 mb-16">
         <div class="role-switcher w-100 m-0">
           <button 
             type="button" 
@@ -122,7 +122,7 @@
 
   <!-- Encabezado Header -->
   <header>
-    <button type="button" class="menu-toggle border-0 bg-transparent d-md-none me-3" (click)="dashboardService.toggleSidebar()">
+    <button type="button" class="menu-toggle border-0 bg-transparent d-lg-none me-3" aria-label="Abrir navegación" (click)="dashboardService.toggleSidebar()">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="12" x2="21" y2="12"></line>
         <line x1="3" y1="6" x2="21" y2="6"></line>

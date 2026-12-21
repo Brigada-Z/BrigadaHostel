@@ -679,7 +679,7 @@ main.dashboard-main {
 }
 
 /* 2. Tablets & Small Laptops (<= 992px) */
-@media (max-width: 992px) {
+@media (max-width: 991px) {
     .dashboard-layout {
         grid-template-columns: 1fr;
         grid-template-rows: 70px 1fr;
@@ -1402,4 +1402,68 @@ main.dashboard-main {
     .metric-value {
         font-size: 1.8rem;
     }
+}
+
+/* Dashboard breakpoints: keep the shell usable from wide desktops to compact phones. */
+.dashboard-layout { min-width: 0; min-height: 100vh; height: 100dvh; }
+.dashboard-layout > aside { min-width: 0; }
+.dashboard-layout .dashboard-overlay { position: fixed; inset: 0; z-index: 990; background: rgba(13, 22, 28, .48); backdrop-filter: blur(2px); }
+.dashboard-layout .menu-toggle { width: 40px; height: 40px; display: inline-grid; place-items: center; flex: 0 0 40px; border: 1px solid var(--border) !important; border-radius: 11px; color: var(--accent); background: #fffefa !important; }
+.dashboard-layout .menu-toggle svg { width: 19px; height: 19px; }
+.dashboard-layout .dashboard-main { min-width: 0; }
+
+@media (min-width: 993px) {
+    .dashboard-layout > aside { position: relative; left: auto; width: 100%; height: 100%; min-height: 0; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .dashboard-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 76px minmax(0, 1fr);
+        grid-template-areas: "header" "main";
+    }
+    .dashboard-layout > aside { left: -290px; width: 270px; height: 100dvh; padding: 26px 19px 20px; }
+    .dashboard-layout > aside.open { left: 0; }
+    .dashboard-layout > header { gap: 12px; padding: 0 24px; }
+    .dashboard-layout main.dashboard-main { width: 100%; padding: 28px 24px; overflow-x: hidden; }
+}
+
+@media (max-width: 767px) {
+    .dashboard-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 66px minmax(0, 1fr);
+        grid-template-areas: "header" "main";
+    }
+    .dashboard-layout > aside { left: -290px; width: min(286px, calc(100vw - 44px)); height: 100dvh; padding: 22px 17px 18px; }
+    .dashboard-layout > aside.open { left: 0; }
+    .dashboard-layout > header { gap: 9px; padding: 0 13px; }
+    .dashboard-layout .menu-toggle { width: 36px; height: 36px; flex-basis: 36px; margin-right: 2px !important; }
+    .dashboard-layout .header-title { min-width: 0; }
+    .dashboard-layout .header-title h1 { font-size: 12px; white-space: nowrap; }
+    .dashboard-layout .header-subtitle { font-size: 8px; }
+    .dashboard-layout > header > .flex-align-center { gap: 6px !important; }
+    .dashboard-layout .role-switcher { padding: 2px; }
+    .dashboard-layout .role-label { padding: 6px 8px; font-size: 8px; }
+    .dashboard-layout .user-info { padding: 3px; }
+    .dashboard-layout .user-avatar-small { width: 29px; height: 29px; }
+    .dashboard-layout main.dashboard-main { width: 100%; min-width: 0; padding: 17px 13px 24px; overflow-x: hidden; }
+    .dashboard-layout .card,
+    .dashboard-layout .content-section { max-width: 100%; padding: 17px; border-radius: 13px; }
+    .dashboard-layout .dashboard-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+    .dashboard-layout .chart-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+    .dashboard-layout .user-booking-flow-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .dashboard-layout .table-responsive { width: 100%; max-width: 100%; overflow-x: auto; }
+    .dashboard-layout .table { min-width: 0; }
+    .dashboard-layout .panel-content-wrapper { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .login-screen { padding: 68px 12px 24px; }
+    .login-screen .auth-wrapper { width: 100%; }
+    .login-screen .auth-card { padding: 25px 19px; }
+    .login-screen .login-story-copy h2 { font-size: 30px; }
+    .dashboard-layout > header { padding: 0 9px; }
+    .dashboard-layout .header-title h1 { font-size: 11px; }
+    .dashboard-layout .role-label { padding: 6px 7px; }
+    .dashboard-layout main.dashboard-main { padding-right: 10px; padding-left: 10px; }
 }
