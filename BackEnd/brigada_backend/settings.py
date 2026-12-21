@@ -153,7 +153,7 @@ EMAIL_USE_TLS = EMAIL_PORT == 587
 EMAIL_HOST_USER = os.getenv('SMTP_USER', '')
 EMAIL_HOST_PASSWORD = os.getenv('SMTP_APP_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.getenv('MAIL_FROM', EMAIL_HOST_USER)
-GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID', '')
+GOOGLE_CLIENT_ID = '179075373398-m4luve9oitf58ldl8ldu1ff84mk993b2.apps.googleusercontent.com'
 
 
 # ==============================================================================
