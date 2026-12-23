@@ -53,6 +53,12 @@ export const routes: Routes = [
     ]
   },
 
+  {
+    path: 'acceso-interno-brigada',
+    title: 'BrigadaHostel',
+    loadComponent: () => import('./pages/dashboard/dashboard-auth/login/login.component').then(m => m.LoginComponent)
+  },
+
   // Alias / Compatibilidad para rutas previas de auth
   {
     path: 'dashboard/auth/login',

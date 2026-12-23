@@ -31,7 +31,6 @@ export class LoginComponent implements AfterViewInit {
   private cdr = inject(ChangeDetectorRef);
   private http = inject(HttpClient);
 
-  selectedRole: UserRole = 'admin';
   isSubmitted = false;
   loginError: string | null = null;
   isLoading = false;
@@ -45,11 +44,6 @@ export class LoginComponent implements AfterViewInit {
   // Getter para acceso rápido a controles desde el template
   get f() {
     return this.loginForm.controls;
-  }
-
-  selectRole(role: UserRole): void {
-    this.selectedRole = role;
-    this.loginForm.patchValue({ username: '', password: '' });
   }
 
   ngAfterViewInit(): void {

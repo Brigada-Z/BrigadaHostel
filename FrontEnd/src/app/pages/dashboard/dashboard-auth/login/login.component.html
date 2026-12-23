@@ -24,29 +24,6 @@
         <p>Ingresá tus credenciales para continuar</p>
       </div>
 
-      <!-- Selector de Rol Demo -->
-      <div class="mb-4">
-        <label class="auth-label">Rol de Acceso Demo</label>
-        <div class="d-flex gap-2">
-          <button 
-            type="button" 
-            class="btn flex-1 py-2 rounded-3 text-sm font-weight-800"
-            [class.btn-dark]="selectedRole === 'admin'"
-            [class.btn-outline-secondary]="selectedRole !== 'admin'"
-            (click)="selectRole('admin')">
-            Administrador
-          </button>
-          <button 
-            type="button" 
-            class="btn flex-1 py-2 rounded-3 text-sm font-weight-800"
-            [class.btn-dark]="selectedRole === 'usuario'"
-            [class.btn-outline-secondary]="selectedRole !== 'usuario'"
-            (click)="selectRole('usuario')">
-            Usuario Huésped
-          </button>
-        </div>
-      </div>
-
       <!-- Formulario Reactivo de Inicio de Sesión -->
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
         <!-- Campo Usuario -->
